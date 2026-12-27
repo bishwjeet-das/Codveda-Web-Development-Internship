@@ -89,6 +89,14 @@ A web-based platform designed to streamline electronic waste management and enco
 
 ![Mobile Portfolio](screenshots/mobile.png)
 
+### Project Details Modal
+
+![Project Details Modal](screenshots/project-modal.png)
+
+### Contact Form Validation
+
+![Contact Form Validation](screenshots/form-validation.png)
+
 ## Project Structure
 
 ```text
