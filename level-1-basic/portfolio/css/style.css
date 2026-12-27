@@ -1,0 +1,604 @@
+
+/* =================================
+   1. GLOBAL STYLES
+================================= */
+
+:root {
+    /* Backgrounds */
+    --bg-color: #0B0F14;
+    --surface-color: #121C2B;
+
+    /* Typography */
+    --text-color: #F8FAFC;
+    --secondary-text: #A8B2C1;
+
+    /* Accent */
+    --accent-color: #3B82F6;
+
+    /* Borders */
+    --border-color: #263445;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+
+/* =================================
+   2. NAVIGATION
+================================= */
+
+header {
+    width: 100%;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-color);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 30px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--accent-color);
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: var(--secondary-text);
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+
+/* =================================
+   3. HERO SECTION
+================================= */
+
+.hero {
+    max-width: 1200px;
+    min-height: 85vh;
+    margin: 0 auto;
+    padding: 60px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-intro {
+    color: var(--accent-color);
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.hero-content h1 {
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.hero-content h2 {
+    color: var(--accent-color);
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    color: var(--secondary-text);
+    font-size: 17px;
+    max-width: 500px;
+    margin-bottom: 30px;
+}
+
+
+/* =================================
+   4. PROFILE IMAGE
+================================= */
+
+.hero-image {
+    flex: 0 0 340px;
+    width: 340px;
+    height: 400px;
+
+    overflow: hidden;
+    border-radius: 20px;
+    border: 2px solid var(--accent-color);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+}
+
+
+/* =================================
+   5. HERO BUTTONS
+================================= */
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #2563EB;
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+
+/* =================================
+   6. GENERAL SECTION STYLING
+================================= */
+
+main > section:not(.hero) {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 30px;
+}
+
+main > section:not(.hero) h2 {
+    font-size: 32px;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+main > section:not(.hero) h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 4px;
+    background: var(--accent-color);
+    margin-top: 12px;
+    border-radius: 5px;
+}
+
+
+/* =================================
+   7. ABOUT SECTION
+================================= */
+
+.about-content {
+    max-width: 850px;
+}
+
+.about-content p {
+    color: var(--secondary-text);
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+
+/* =================================
+   8. TECHNICAL SKILLS
+================================= */
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.skill-card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 30px;
+    transition: 0.3s ease;
+}
+
+.skill-card h3 {
+    color: var(--accent-color);
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.skill-card p {
+    color: var(--secondary-text);
+    line-height: 1.6;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+}
+
+
+/* =================================
+   9. PROJECTS SECTION
+================================= */
+
+.projects-section {
+    padding: 100px 4%;
+}
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.project-card {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-color);
+}
+
+.project-content {
+    padding: 30px;
+}
+
+.project-category {
+    color: var(--accent-color);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.project-card h3 {
+    font-size: 25px;
+    margin: 18px 0;
+    color: var(--text-color);
+}
+
+.project-card p {
+    color: var(--secondary-text);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.project-tech span {
+    background: #1A2638;
+    color: #60A5FA;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.project-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+
+/* =================================
+   10. CONTACT SECTION
+================================= */
+
+.contact-section {
+    padding: 100px 4%;
+    text-align: center;
+}
+
+.contact-section h2 {
+    text-align: left;
+}
+
+.contact-description {
+    color: var(--secondary-text);
+    max-width: 650px;
+    margin: 25px auto 50px;
+    line-height: 1.8;
+}
+
+.contact-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.contact-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.contact-item {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 35px 20px;
+    transition: 0.3s ease;
+    text-align: center;
+}
+
+.contact-item:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-5px);
+}
+
+.contact-item h3 {
+    color: var(--accent-color);
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.contact-item a {
+    color: var(--secondary-text);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact-item a:hover {
+    color: #60A5FA;
+}
+
+
+/* =================================
+   11. FOOTER
+================================= */
+
+footer {
+    width: 100%;
+    padding: 25px 15px;
+    text-align: center;
+    background: #080B11;
+    color: var(--secondary-text);
+}
+
+footer p {
+    margin: 0;
+}
+
+
+/* =================================
+   12. HAMBURGER BUTTON
+================================= */
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+
+/* =================================
+   13. RESPONSIVE DESIGN
+================================= */
+
+/* Tablet and Mobile */
+
+@media (max-width: 768px) {
+
+    /* Navigation */
+
+    header {
+        position: relative;
+        z-index: 1000;
+        background: var(--bg-color);
+    }
+
+    .navbar {
+        position: relative;
+        padding: 18px 20px;
+    }
+
+    .menu-toggle {
+        display: block;
+        position: relative;
+        z-index: 1003;
+    }
+
+    .nav-links {
+        display: none;
+
+        position: fixed;
+        inset: 0;
+
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+
+        padding: 120px 30px 30px;
+
+        background: var(--bg-color);
+        z-index: 1001;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        padding: 18px 0;
+    }
+
+    .nav-links a {
+        display: block;
+    }
+
+
+    /* Hero */
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 50px 20px;
+        gap: 35px;
+    }
+
+    .hero-image {
+        flex: none;
+        width: min(100%, 300px);
+        height: 350px;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+
+    /* Sections */
+
+    main > section:not(.hero) {
+        padding: 60px 20px;
+    }
+
+
+    /* Skills */
+
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    /* Projects */
+
+    .projects-container {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .project-content {
+        padding: 25px 22px;
+    }
+
+    .project-card h3 {
+        font-size: 24px;
+    }
+
+    .project-card p {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .project-category {
+        font-size: 14px;
+    }
+
+
+    /* Contact */
+
+    .contact-info {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =================================
+   14. SMALL MOBILE SCREENS
+================================= */
+
+@media (max-width: 480px) {
+
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-content h2 {
+        font-size: 21px;
+    }
+
+    .project-buttons {
+        gap: 12px;
+    }
+
+}
