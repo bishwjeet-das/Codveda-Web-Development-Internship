@@ -46,7 +46,7 @@ A web-based platform designed to streamline electronic waste management and enco
 
 ### Desktop View
 
-![Desktop Portfolio](screenshots/desktop.png)
+![Desktop Portfolio](screenshots/Desktop.png)
 
 ### Mobile View
 
