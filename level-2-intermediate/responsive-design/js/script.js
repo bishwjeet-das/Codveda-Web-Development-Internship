@@ -121,6 +121,22 @@ document.addEventListener("DOMContentLoaded", () => {
         const nextTab = VALID_TABS.includes(tabId) ? tabId : "home";
         currentTab = nextTab;
 
+        // Close any open modal and unlock body scrolling when changing tabs
+        if (articleModal?.classList.contains("open")) {
+            articleModal.classList.remove("open");
+            articleModal.setAttribute("aria-hidden", "true");
+        }
+        if (lightboxModal?.classList.contains("open")) {
+            lightboxModal.classList.remove("open");
+            lightboxModal.setAttribute("aria-hidden", "true");
+        }
+        document.body.classList.remove("modal-open");
+
+        // Reset any inline 3D tilt transform so cards never stay stuck tilted
+        document.querySelectorAll(".tilt-card").forEach((card) => {
+            card.style.transform = "";
+        });
+
         tabButtons.forEach((btn) => {
             const isActive = btn.dataset.tab === nextTab;
             btn.classList.toggle("active", isActive);
@@ -136,11 +152,11 @@ document.addEventListener("DOMContentLoaded", () => {
         closeMenu();
 
         if (scrollTargetId) {
-            requestAnimationFrame(() => {
-                document.getElementById(scrollTargetId)?.scrollIntoView({ behavior: "smooth" });
-            });
+            setTimeout(() => {
+                document.getElementById(scrollTargetId)?.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 60);
         } else {
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            window.scrollTo({ top: 0, behavior: "auto" });
         }
 
         if (updateHash && window.location.hash !== `#${nextTab}`) {
@@ -199,6 +215,14 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             card.addEventListener("pointerleave", () => {
+                card.style.transform = "";
+            });
+
+            card.addEventListener("pointercancel", () => {
+                card.style.transform = "";
+            });
+
+            card.addEventListener("blur", () => {
                 card.style.transform = "";
             });
         });
@@ -317,6 +341,14 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.addEventListener("click", (e) => {
             e.stopPropagation();
             openArticleModal(btn.dataset.articleId, btn);
+        });
+    });
+
+    document.querySelectorAll(".article-card").forEach((card) => {
+        card.style.cursor = "pointer";
+        card.addEventListener("click", (e) => {
+            if (e.target.closest(".read-more-btn")) return;
+            openArticleModal(card.dataset.articleId, card);
         });
     });
 

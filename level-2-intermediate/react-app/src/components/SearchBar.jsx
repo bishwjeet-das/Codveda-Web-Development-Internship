@@ -60,10 +60,31 @@ export default function SearchBar({ selectedCity, recentCities, onSelectCity }) 
     setIsOpen(false);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (results.length > 0) {
       handleChoose(results[0]);
+      return;
+    }
+
+    const trimmed = query.trim();
+    if (trimmed.length < 2) return;
+
+    setIsSearching(true);
+    setSearchError("");
+    try {
+      const matches = await searchCities(trimmed);
+      setResults(matches);
+      if (matches.length > 0) {
+        handleChoose(matches[0]);
+      } else {
+        setIsOpen(true);
+      }
+    } catch (err) {
+      setSearchError(err.message);
+      setIsOpen(true);
+    } finally {
+      setIsSearching(false);
     }
   };
 

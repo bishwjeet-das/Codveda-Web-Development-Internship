@@ -31,12 +31,16 @@ export function loadRecentCities() {
 }
 
 export function saveRecentCity(city, existing = []) {
-  const key = `${city.name.toLowerCase()}-${city.country.toLowerCase()}`;
+  const cityName = (city?.name || "").toLowerCase();
+  const cityCountry = (city?.country || "").toLowerCase();
+  const key = `${cityName}-${cityCountry}`;
   const updated = [
     city,
-    ...existing.filter(
-      (item) => `${item.name.toLowerCase()}-${item.country.toLowerCase()}` !== key
-    ),
+    ...existing.filter((item) => {
+      const n = (item?.name || "").toLowerCase();
+      const c = (item?.country || "").toLowerCase();
+      return `${n}-${c}` !== key;
+    }),
   ].slice(0, MAX_RECENT);
 
   try {

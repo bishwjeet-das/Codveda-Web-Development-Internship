@@ -19,6 +19,9 @@ export default function App() {
   const [selectedCity, setSelectedCity] = useState(
     () => loadRecentCities()[0] || DEFAULT_CITY
   );
+  const [loadedCity, setLoadedCity] = useState(
+    () => loadRecentCities()[0] || DEFAULT_CITY
+  );
   const [weatherData, setWeatherData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -33,10 +36,13 @@ export default function App() {
 
     fetchWeather(selectedCity, controller.signal)
       .then((data) => {
-        setWeatherData(data);
-        setLastUpdated(
-          new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-        );
+        if (!controller.signal.aborted) {
+          setWeatherData(data);
+          setLoadedCity(selectedCity);
+          setLastUpdated(
+            new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+          );
+        }
       })
       .catch((err) => {
         if (err.name !== "AbortError") {
@@ -105,7 +111,7 @@ export default function App() {
             <div className={`dashboard-grid ${loading ? "is-updating" : ""}`}>
               <div className="primary-column">
                 <CurrentWeather
-                  city={selectedCity}
+                  city={loadedCity}
                   data={weatherData}
                   unit={unit}
                   lastUpdated={lastUpdated}

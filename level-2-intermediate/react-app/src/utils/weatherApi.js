@@ -113,12 +113,44 @@ export function getUvLabel(uv) {
   return "Extreme";
 }
 
+const REQUEST_TIMEOUT_MS = 10000;
+
+async function fetchWithTimeout(url, externalSignal) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(new Error("TIMEOUT")), REQUEST_TIMEOUT_MS);
+
+  const onExternalAbort = () => controller.abort(externalSignal?.reason);
+  if (externalSignal) {
+    if (externalSignal.aborted) {
+      clearTimeout(timeoutId);
+      const abortErr = new Error("Aborted");
+      abortErr.name = "AbortError";
+      throw abortErr;
+    }
+    externalSignal.addEventListener("abort", onExternalAbort, { once: true });
+  }
+
+  try {
+    return await fetch(url, { signal: controller.signal });
+  } catch (err) {
+    if (controller.signal.aborted && !externalSignal?.aborted) {
+      throw new Error("Request timed out. Please check your connection and try again.");
+    }
+    throw err;
+  } finally {
+    clearTimeout(timeoutId);
+    if (externalSignal) {
+      externalSignal.removeEventListener("abort", onExternalAbort);
+    }
+  }
+}
+
 export async function searchCities(query, signal) {
   const trimmed = query.trim();
   if (trimmed.length < 2) return [];
 
   const url = `${GEOCODING_URL}?name=${encodeURIComponent(trimmed)}&count=6&language=en&format=json`;
-  const res = await fetch(url, { signal });
+  const res = await fetchWithTimeout(url, signal);
   if (!res.ok) {
     throw new Error("Unable to search cities right now.");
   }
@@ -168,7 +200,7 @@ export async function fetchWeather(city, signal) {
     forecast_days: "7",
   });
 
-  const res = await fetch(`${FORECAST_URL}?${params.toString()}`, { signal });
+  const res = await fetchWithTimeout(`${FORECAST_URL}?${params.toString()}`, signal);
   if (!res.ok) {
     throw new Error("Could not load weather data. Please try again.");
   }
