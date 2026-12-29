@@ -28,11 +28,10 @@ Build a responsive editorial blog and visual gallery webpage layout using CSS Fl
 - **CSS Grid Layouts:** Featured multi-column article feed with a spanning card (`grid-column: span 2`), asymmetric perspectives photo gallery (`span 2` rows/columns), 4-column category grid, and 2x2 stats grid.
 - **Responsive Breakpoints:** Desktop (`> 1024px`), tablet (`<= 1024px`), and mobile (`<= 768px` and `<= 480px`) with an accessible mobile hamburger menu.
 - **Interactive Enhancements:**
-  - Accessible 6-tab navigation (`Home`, `Articles`, `Gallery`, `3D Gravity`, `Explore`, `About`) with hash routing, arrow-key support, and 3D enter transitions.
-  - Pure CSS 3D rotating cube showcase in the hero and subtle 3D tilt-on-hover cards across tabs.
-  - Dedicated **3D Gravity Lab** tab with perspective-projected falling cubes, octahedrons, and spheres, dynamic floor shadows, Earth/Moon/Zero-G/Reverse presets, click-to-spawn, cursor repulsion, and shockwave burst.
-  - Global **`DROP 3D`** mode that collapses the active tab's DOM elements with 3D gravity, bounce, tumbling spin, and drag-and-throw physics.
-  - Category filter tabs, accessible article reader modal, gallery lightbox, and newsletter validation.
+  - Accessible 5-tab blog navigation (`Home`, `Articles`, `Gallery`, `Explore`, `About`) with hash routing, arrow-key support, and smooth 3D perspective enter transitions.
+  - Pure CSS 3D rotating editorial cube in the hero and subtle 3D tilt-on-hover cards across tabs.
+  - Header **SUBSCRIBE** button jumping directly to the newsletter form in the **About** tab with client-side email validation.
+  - Category filter tabs, clickable category jump cards, accessible article reader modal, and keyboard-accessible gallery lightbox.
 
 ### Technology Stack
 

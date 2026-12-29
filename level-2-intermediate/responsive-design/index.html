@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="INSIGHT — A multi-tab responsive website with CSS Flexbox, Grid, 3D tilt effects, and interactive 3D gravity falling physics.">
-    <title>Insight — 3D Multi-Tab Experience</title>
+    <meta name="description" content="INSIGHT — A modern multi-tab responsive blog website built with CSS Flexbox, Grid, and smooth 3D depth effects for the Codveda Web Development Internship.">
+    <title>Insight — Explore Ideas</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
 
 <body>
 
-    <!-- Site Header (Flexbox + Multi-Tab Navigation) -->
+    <!-- Site Header (Flexbox + Clean Multi-Tab Navigation) -->
     <header class="site-header" id="siteHeader">
         <nav class="navbar" aria-label="Primary navigation">
             <a href="#home" class="logo" data-tab-link="home">INSIGHT<span>.</span></a>
@@ -33,7 +33,7 @@
                 <span class="menu-bar"></span>
             </button>
 
-            <ul class="nav-links" id="tabNav" role="tablist" aria-label="Website sections">
+            <ul class="nav-links" id="tabNav" role="tablist" aria-label="Blog sections">
                 <li role="presentation">
                     <button type="button" class="tab-btn active" role="tab" id="tab-home" data-tab="home" aria-selected="true" aria-controls="panel-home">
                         HOME
@@ -50,11 +50,6 @@
                     </button>
                 </li>
                 <li role="presentation">
-                    <button type="button" class="tab-btn tab-highlight" role="tab" id="tab-gravity" data-tab="gravity" aria-selected="false" aria-controls="panel-gravity">
-                        3D GRAVITY
-                    </button>
-                </li>
-                <li role="presentation">
                     <button type="button" class="tab-btn" role="tab" id="tab-categories" data-tab="categories" aria-selected="false" aria-controls="panel-categories">
                         EXPLORE
                     </button>
@@ -65,29 +60,22 @@
                     </button>
                 </li>
                 <li class="nav-mobile-cta" role="presentation">
-                    <button type="button" class="gravity-drop-btn" id="gravityDropMobile" aria-pressed="false">
-                        ⚡ DROP 3D
+                    <button type="button" class="nav-cta-btn" data-go-newsletter>
+                        SUBSCRIBE <span>↗</span>
                     </button>
                 </li>
             </ul>
 
-            <button type="button" class="gravity-drop-btn nav-desktop-cta" id="gravityDropBtn" aria-pressed="false" title="Collapse this tab's elements with 3D gravity physics">
-                <span class="drop-icon" aria-hidden="true">⚡</span>
-                <span class="drop-label">DROP 3D</span>
+            <button type="button" class="nav-cta-btn nav-desktop-cta" data-go-newsletter>
+                SUBSCRIBE <span>↗</span>
             </button>
         </nav>
     </header>
 
-    <!-- Floating Gravity Status Bar (shown only while DOM Gravity Drop is active) -->
-    <div class="gravity-toast" id="gravityToast" role="status" aria-live="polite" hidden>
-        <span>3D Gravity Active — drag &amp; throw elements!</span>
-        <button type="button" id="gravityResetToast">Restore Layout</button>
-    </div>
-
     <main class="tab-viewport" id="tabViewport">
 
         <!-- ===================================
-             TAB 1: HOME (3D Hero + Quick Cards)
+             TAB 1: HOME (Editorial 3D Hero)
         ==================================== -->
         <section
             id="panel-home"
@@ -105,67 +93,67 @@
             </div>
 
             <div class="hero-inner">
-                <div class="hero-content" data-gravity-item>
-                    <span class="hero-label">MULTI-TAB &middot; 3D GRAVITY EDITION</span>
+                <div class="hero-content">
+                    <span class="hero-label">IDEAS THAT INSPIRE</span>
 
                     <h1>
                         Explore Ideas.<br>
-                        Defy <span class="text-accent">Gravity.</span>
+                        Discover <span class="text-accent">Perspectives.</span>
                     </h1>
 
                     <p>
-                        Switch smoothly across multiple tabs, hover over 3D-tilted cards,
-                        enter the interactive 3D Gravity Lab, or hit <strong>DROP 3D</strong>
-                        to watch this entire page fall in real-time perspective physics.
+                        A thoughtful editorial space for articles on modern web development,
+                        productivity, learning, and responsive design — crafted with CSS Flexbox,
+                        Grid, and subtle 3D depth.
                     </p>
 
                     <div class="hero-actions">
-                        <button type="button" class="hero-button" data-tab-link="gravity">
-                            Enter 3D Gravity Lab <span>↗</span>
+                        <button type="button" class="hero-button" data-tab-link="articles">
+                            Explore Latest Articles <span>↗</span>
                         </button>
-                        <button type="button" class="hero-secondary-button" data-trigger-drop>
-                            ⚡ Drop This Page
+                        <button type="button" class="hero-secondary-button" data-tab-link="gallery">
+                            View Gallery
                         </button>
                     </div>
                 </div>
 
-                <!-- Pure CSS 3D Rotating Cube Showcase -->
-                <div class="hero-3d-stage" data-gravity-item aria-hidden="true">
+                <!-- Pure CSS 3D Editorial Cube -->
+                <div class="hero-3d-stage" aria-hidden="true">
                     <div class="cube-scene">
                         <div class="cube">
                             <div class="cube-face front"><span>FLEX</span></div>
                             <div class="cube-face back"><span>GRID</span></div>
-                            <div class="cube-face right"><span>3D</span></div>
+                            <div class="cube-face right"><span>TECH</span></div>
                             <div class="cube-face left"><span>UX</span></div>
-                            <div class="cube-face top"><span>JS</span></div>
+                            <div class="cube-face top"><span>BLOG</span></div>
                             <div class="cube-face bottom"><span>CSS</span></div>
                         </div>
                     </div>
-                    <p class="cube-caption">INTERACTIVE CSS 3D CORE</p>
+                    <p class="cube-caption">INSIGHT EDITORIAL &middot; 2026</p>
                 </div>
             </div>
 
-            <!-- Quick Tab Portal Cards (CSS Grid + 3D Tilt) -->
+            <!-- Quick Blog Tab Cards (CSS Grid + Subtle 3D Tilt) -->
             <div class="hero-portals container">
-                <button type="button" class="portal-card tilt-card" data-tab-link="articles" data-gravity-item>
+                <button type="button" class="portal-card tilt-card portal-accent" data-tab-link="articles">
                     <span class="portal-index">01</span>
                     <strong>Articles</strong>
                     <span>Curated stories &amp; reader modal</span>
                 </button>
-                <button type="button" class="portal-card tilt-card" data-tab-link="gallery" data-gravity-item>
+                <button type="button" class="portal-card tilt-card" data-tab-link="gallery">
                     <span class="portal-index">02</span>
                     <strong>Gallery</strong>
                     <span>Asymmetric CSS Grid + lightbox</span>
                 </button>
-                <button type="button" class="portal-card tilt-card portal-accent" data-tab-link="gravity" data-gravity-item>
+                <button type="button" class="portal-card tilt-card" data-tab-link="categories">
                     <span class="portal-index">03</span>
-                    <strong>3D Gravity Lab</strong>
-                    <span>Falling 3D shapes &amp; physics</span>
+                    <strong>Explore Topics</strong>
+                    <span>Browse stories by category</span>
                 </button>
-                <button type="button" class="portal-card tilt-card" data-tab-link="about" data-gravity-item>
+                <button type="button" class="portal-card tilt-card" data-tab-link="about">
                     <span class="portal-index">04</span>
                     <strong>About</strong>
-                    <span>Project details &amp; newsletter</span>
+                    <span>Our mission &amp; weekly digest</span>
                 </button>
             </div>
         </section>
@@ -182,7 +170,7 @@
             hidden
         >
             <div class="container">
-                <div class="section-heading" data-gravity-item>
+                <div class="section-heading">
                     <div>
                         <span class="section-label">OUR LATEST STORIES</span>
                         <h2>Featured Articles</h2>
@@ -191,7 +179,7 @@
                 </div>
 
                 <!-- Category Filter Bar (Flexbox) -->
-                <div class="filter-bar" role="group" aria-label="Filter articles by category" data-gravity-item>
+                <div class="filter-bar" role="group" aria-label="Filter articles by category">
                     <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Stories</button>
                     <button type="button" class="filter-btn" data-filter="technology" aria-pressed="false">Technology</button>
                     <button type="button" class="filter-btn" data-filter="productivity" aria-pressed="false">Productivity</button>
@@ -200,7 +188,7 @@
                 </div>
 
                 <div class="articles-grid" id="articlesGrid">
-                    <article class="article-card featured-card tilt-card" data-category="technology" data-article-id="future-web" data-gravity-item>
+                    <article class="article-card featured-card tilt-card" data-category="technology" data-article-id="future-web">
                         <div class="article-image-wrap">
                             <img
                                 src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1100&q=80&auto=format&fit=crop"
@@ -228,7 +216,7 @@
                         </div>
                     </article>
 
-                    <article class="article-card tilt-card" data-category="productivity" data-article-id="daily-habits" data-gravity-item>
+                    <article class="article-card tilt-card" data-category="productivity" data-article-id="daily-habits">
                         <div class="article-image-wrap">
                             <img
                                 src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&q=80&auto=format&fit=crop"
@@ -252,7 +240,7 @@
                         </div>
                     </article>
 
-                    <article class="article-card tilt-card" data-category="learning" data-article-id="digital-skills" data-gravity-item>
+                    <article class="article-card tilt-card" data-category="learning" data-article-id="digital-skills">
                         <div class="article-image-wrap">
                             <img
                                 src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80&auto=format&fit=crop"
@@ -276,7 +264,7 @@
                         </div>
                     </article>
 
-                    <article class="article-card tilt-card" data-category="design" data-article-id="flexbox-grid" data-gravity-item>
+                    <article class="article-card tilt-card" data-category="design" data-article-id="flexbox-grid">
                         <div class="article-image-wrap">
                             <img
                                 src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&q=80&auto=format&fit=crop"
@@ -300,7 +288,7 @@
                         </div>
                     </article>
 
-                    <article class="article-card tilt-card" data-category="technology" data-article-id="accessible-ui" data-gravity-item>
+                    <article class="article-card tilt-card" data-category="technology" data-article-id="accessible-ui">
                         <div class="article-image-wrap">
                             <img
                                 src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80&auto=format&fit=crop"
@@ -343,16 +331,16 @@
             hidden
         >
             <div class="container">
-                <div class="section-heading" data-gravity-item>
+                <div class="section-heading">
                     <div>
                         <span class="section-label">CURATED VISUALS</span>
                         <h2>Perspectives Gallery</h2>
                     </div>
-                    <p>An asymmetric CSS Grid showcase with 3D hover tilt and keyboard-accessible lightbox.</p>
+                    <p>An asymmetric CSS Grid showcase with subtle 3D hover tilt and keyboard-accessible lightbox.</p>
                 </div>
 
                 <div class="gallery-grid">
-                    <figure class="gallery-item gallery-large tilt-card" tabindex="0" role="button" data-gallery-index="0" data-gravity-item aria-label="View image: Minimalist Developer Studio">
+                    <figure class="gallery-item gallery-large tilt-card" tabindex="0" role="button" data-gallery-index="0" aria-label="View image: Minimalist Developer Studio">
                         <img
                             src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1000&q=80&auto=format&fit=crop"
                             alt="Creative team discussing ideas around a modern studio table"
@@ -364,7 +352,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure class="gallery-item gallery-wide tilt-card" tabindex="0" role="button" data-gallery-index="1" data-gravity-item aria-label="View image: Architecture & Light">
+                    <figure class="gallery-item gallery-wide tilt-card" tabindex="0" role="button" data-gallery-index="1" aria-label="View image: Architecture & Light">
                         <img
                             src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000&q=80&auto=format&fit=crop"
                             alt="Geometric modern glass skyscrapers reflecting crisp sunlight"
@@ -376,7 +364,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure class="gallery-item tilt-card" tabindex="0" role="button" data-gallery-index="2" data-gravity-item aria-label="View image: Deep Focus Setup">
+                    <figure class="gallery-item tilt-card" tabindex="0" role="button" data-gallery-index="2" aria-label="View image: Deep Focus Setup">
                         <img
                             src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=700&q=80&auto=format&fit=crop"
                             alt="Coffee cup beside a laptop for a calm morning writing session"
@@ -388,7 +376,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure class="gallery-item tilt-card" tabindex="0" role="button" data-gallery-index="3" data-gravity-item aria-label="View image: Creative Typography">
+                    <figure class="gallery-item tilt-card" tabindex="0" role="button" data-gallery-index="3" aria-label="View image: Creative Typography">
                         <img
                             src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=700&q=80&auto=format&fit=crop"
                             alt="Team reviewing design strategy and visual layouts together"
@@ -404,68 +392,7 @@
         </section>
 
         <!-- ===================================
-             TAB 4: 3D GRAVITY LAB (Interactive 3D Physics Canvas)
-        ==================================== -->
-        <section
-            id="panel-gravity"
-            class="tab-panel gravity-section section-spacing"
-            role="tabpanel"
-            aria-labelledby="tab-gravity"
-            data-panel="gravity"
-            hidden
-        >
-            <div class="container">
-                <div class="section-heading gravity-heading" data-gravity-item>
-                    <div>
-                        <span class="section-label">INTERACTIVE PHYSICS ENGINE</span>
-                        <h2>3D Gravity <span class="text-accent">Lab</span></h2>
-                    </div>
-                    <p>
-                        Click anywhere inside the arena to spawn falling 3D solids, move your cursor to repel objects,
-                        or switch gravity presets below.
-                    </p>
-                </div>
-
-                <!-- Physics Controls Toolbar (Flexbox) -->
-                <div class="gravity-controls" data-gravity-item>
-                    <div class="control-group" role="group" aria-label="Gravity presets">
-                        <button type="button" class="ctrl-btn active" data-gravity-mode="earth">Earth</button>
-                        <button type="button" class="ctrl-btn" data-gravity-mode="moon">Moon</button>
-                        <button type="button" class="ctrl-btn" data-gravity-mode="zero">Zero-G</button>
-                        <button type="button" class="ctrl-btn" data-gravity-mode="reverse">Reverse</button>
-                    </div>
-
-                    <div class="control-group">
-                        <button type="button" class="ctrl-btn ctrl-accent" id="spawnBurstBtn">+ Spawn 10</button>
-                        <button type="button" class="ctrl-btn" id="shockwaveBtn">Shockwave</button>
-                        <button type="button" class="ctrl-btn" id="resetCanvasBtn">Reset</button>
-                    </div>
-                </div>
-
-                <!-- 3D Projected Falling Canvas Arena -->
-                <div class="gravity-arena" id="gravityArena" data-gravity-item>
-                    <canvas id="gravityCanvas" aria-label="Interactive 3D falling objects physics canvas"></canvas>
-
-                    <div class="arena-hud" aria-live="polite">
-                        <div class="hud-pill">
-                            <span>OBJECTS</span>
-                            <strong id="hudCount">0</strong>
-                        </div>
-                        <div class="hud-pill">
-                            <span>GRAVITY</span>
-                            <strong id="hudGravity">9.8 m/s²</strong>
-                        </div>
-                        <div class="hud-pill">
-                            <span>TIP</span>
-                            <strong>Click arena to drop</strong>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================================
-             TAB 5: EXPLORE CATEGORIES
+             TAB 4: EXPLORE CATEGORIES
         ==================================== -->
         <section
             id="panel-categories"
@@ -476,7 +403,7 @@
             hidden
         >
             <div class="container">
-                <div class="section-heading" data-gravity-item>
+                <div class="section-heading">
                     <div>
                         <span class="section-label">BROWSE BY TOPIC</span>
                         <h2>Explore Categories</h2>
@@ -485,28 +412,28 @@
                 </div>
 
                 <div class="categories-grid">
-                    <button type="button" class="category-card tilt-card" data-category-jump="technology" data-gravity-item>
+                    <button type="button" class="category-card tilt-card" data-category-jump="technology">
                         <span class="category-num">01</span>
                         <h3>Technology</h3>
                         <p>Modern web engineering, performance, and emerging developer tools.</p>
                         <span class="category-link">Browse stories →</span>
                     </button>
 
-                    <button type="button" class="category-card tilt-card" data-category-jump="productivity" data-gravity-item>
+                    <button type="button" class="category-card tilt-card" data-category-jump="productivity">
                         <span class="category-num">02</span>
                         <h3>Productivity</h3>
                         <p>Practical workflows, daily habits, and intentional focus strategies.</p>
                         <span class="category-link">Browse stories →</span>
                     </button>
 
-                    <button type="button" class="category-card tilt-card" data-category-jump="learning" data-gravity-item>
+                    <button type="button" class="category-card tilt-card" data-category-jump="learning">
                         <span class="category-num">03</span>
                         <h3>Learning</h3>
                         <p>Effective methods for mastering complex skills in a fast-moving world.</p>
                         <span class="category-link">Browse stories →</span>
                     </button>
 
-                    <button type="button" class="category-card tilt-card" data-category-jump="design" data-gravity-item>
+                    <button type="button" class="category-card tilt-card" data-category-jump="design">
                         <span class="category-num">04</span>
                         <h3>Design</h3>
                         <p>Typography, responsive grid systems, accessibility, and visual craft.</p>
@@ -517,7 +444,7 @@
         </section>
 
         <!-- ===================================
-             TAB 6: ABOUT + NEWSLETTER
+             TAB 5: ABOUT + NEWSLETTER
         ==================================== -->
         <section
             id="panel-about"
@@ -529,36 +456,36 @@
         >
             <div class="container">
                 <div class="about-layout">
-                    <div class="about-content" data-gravity-item>
+                    <div class="about-content">
                         <span class="section-label">ABOUT INSIGHT</span>
-                        <h2>A space for ideas, design &amp; 3D gravity craft.</h2>
+                        <h2>A place for ideas, stories &amp; responsive craft.</h2>
                         <p>
-                            Insight is a multi-tab responsive website crafted to showcase
-                            how CSS Flexbox, Grid, CSS 3D transforms, and real-time JavaScript
-                            gravity physics come together seamlessly across desktop, tablet, and mobile.
+                            Insight is a multi-tab responsive blog website crafted to share
+                            thoughtful articles, curated photography, and practical guides on
+                            technology, productivity, learning, and design.
                         </p>
                         <p>
                             Built as <strong>Level 2 — Task 1</strong> of the Codveda Technology
-                            Web Development Internship, it features smooth tab switching, a full 3D
-                            Gravity Lab canvas, and a global <strong>DROP 3D</strong> mode that
-                            lets any tab collapse under interactive physics.
+                            Web Development Internship, it demonstrates how CSS Flexbox, Grid,
+                            smooth 3D transitions, and accessible UI patterns adapt seamlessly
+                            across desktop, tablet, and mobile devices.
                         </p>
                     </div>
 
                     <div class="about-stats">
-                        <div class="stat-card tilt-card" data-gravity-item>
-                            <strong>06</strong>
-                            <span>Interactive Tabs</span>
+                        <div class="stat-card tilt-card">
+                            <strong>05</strong>
+                            <span>Interactive Blog Tabs</span>
                         </div>
-                        <div class="stat-card tilt-card" data-gravity-item>
-                            <strong>3D</strong>
-                            <span>Gravity Physics Engine</span>
-                        </div>
-                        <div class="stat-card tilt-card" data-gravity-item>
+                        <div class="stat-card tilt-card">
                             <strong>Flex + Grid</strong>
                             <span>Dual Layout System</span>
                         </div>
-                        <div class="stat-card tilt-card" data-gravity-item>
+                        <div class="stat-card tilt-card">
+                            <strong>05</strong>
+                            <span>Featured Articles</span>
+                        </div>
+                        <div class="stat-card tilt-card">
                             <strong>A11y</strong>
                             <span>Keyboard Accessible</span>
                         </div>
@@ -566,11 +493,11 @@
                 </div>
 
                 <!-- Newsletter Box (Flexbox) -->
-                <div class="newsletter-box" data-gravity-item>
+                <div class="newsletter-box" id="newsletter">
                     <div class="newsletter-copy">
                         <span class="section-label">WEEKLY DIGEST</span>
                         <h2>Stay inspired every week.</h2>
-                        <p>Get curated articles on frontend craft, responsive design, and interactive 3D web experiences.</p>
+                        <p>Get curated articles on frontend craft, responsive design, and productivity.</p>
                     </div>
 
                     <form class="newsletter-form" id="newsletterForm" novalidate>
@@ -600,14 +527,13 @@
             <div class="footer-content">
                 <div class="footer-brand">
                     <a href="#home" class="logo" data-tab-link="home">INSIGHT<span>.</span></a>
-                    <p>Multi-tab editorial website with interactive 3D gravity physics.</p>
+                    <p>Ideas worth exploring. Perspectives worth sharing.</p>
                 </div>
 
                 <div class="footer-links">
                     <button type="button" class="footer-tab-link" data-tab-link="home">Home</button>
                     <button type="button" class="footer-tab-link" data-tab-link="articles">Articles</button>
                     <button type="button" class="footer-tab-link" data-tab-link="gallery">Gallery</button>
-                    <button type="button" class="footer-tab-link" data-tab-link="gravity">3D Gravity</button>
                     <button type="button" class="footer-tab-link" data-tab-link="categories">Explore</button>
                     <button type="button" class="footer-tab-link" data-tab-link="about">About</button>
                 </div>

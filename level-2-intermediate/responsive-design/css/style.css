@@ -54,12 +54,6 @@ body.modal-open {
     overflow: hidden;
 }
 
-body.gravity-active {
-    overflow: hidden;
-    user-select: none;
-    -webkit-user-select: none;
-}
-
 h1, h2, h3, .logo {
     font-family: var(--font-display);
     line-height: 1.15;
@@ -192,38 +186,27 @@ img {
     box-shadow: 0 4px 16px rgba(255, 90, 31, 0.35);
 }
 
-.tab-btn.tab-highlight:not(.active) {
-    color: #FF946B;
-}
-
-.gravity-drop-btn {
+.nav-cta-btn {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     border: 1px solid var(--accent-color);
-    background: rgba(255, 90, 31, 0.12);
+    background: rgba(255, 90, 31, 0.1);
     padding: 9px 18px;
     border-radius: 999px;
     color: var(--text-color);
     font-family: var(--font-display);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 1.2px;
     transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
     white-space: nowrap;
 }
 
-.gravity-drop-btn:hover {
+.nav-cta-btn:hover {
     background-color: var(--accent-color);
-    box-shadow: 0 0 24px var(--glow-color);
+    box-shadow: 0 0 22px var(--glow-color);
     transform: translateY(-1px);
-}
-
-.gravity-drop-btn.is-active {
-    background-color: var(--accent-cyan);
-    border-color: var(--accent-cyan);
-    color: #050505;
-    box-shadow: 0 0 24px rgba(56, 189, 248, 0.4);
 }
 
 .nav-mobile-cta {
@@ -263,41 +246,6 @@ img {
 
 .menu-toggle[aria-expanded="true"] .menu-bar:nth-child(3) {
     transform: translateY(-7px) rotate(-45deg);
-}
-
-/* Floating Toast while DOM Gravity Drop is active */
-.gravity-toast {
-    position: fixed;
-    left: 50%;
-    bottom: 24px;
-    transform: translateX(-50%);
-    z-index: 1500;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 12px 18px 12px 22px;
-    background: rgba(12, 12, 12, 0.94);
-    border: 1px solid var(--accent-cyan);
-    border-radius: 999px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
-    font-family: var(--font-display);
-    font-size: 13px;
-    backdrop-filter: blur(10px);
-}
-
-.gravity-toast[hidden] {
-    display: none;
-}
-
-.gravity-toast button {
-    background: var(--accent-cyan);
-    color: #04121d;
-    border: none;
-    border-radius: 999px;
-    padding: 7px 14px;
-    font-family: var(--font-display);
-    font-size: 12px;
-    font-weight: 700;
 }
 
 /* =================================
@@ -340,24 +288,6 @@ img {
     transform-style: preserve-3d;
     will-change: transform;
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-/* Elements under DOM Gravity Drop */
-.gravity-fallen {
-    position: relative;
-    z-index: 900;
-    cursor: grab;
-    touch-action: none;
-    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65) !important;
-    transition: none !important;
-}
-
-.gravity-fallen:active {
-    cursor: grabbing;
-}
-
-.gravity-returning {
-    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 /* =================================
@@ -956,117 +886,7 @@ img {
 }
 
 /* =================================
-   8. TAB 4: 3D GRAVITY LAB ARENA
-================================= */
-
-.gravity-controls {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 18px;
-}
-
-.control-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.ctrl-btn {
-    background: var(--surface-color);
-    border: 1px solid var(--border-color);
-    color: var(--secondary-text);
-    padding: 9px 16px;
-    border-radius: 999px;
-    font-family: var(--font-display);
-    font-size: 13px;
-    font-weight: 600;
-    transition: all 0.22s ease;
-}
-
-.ctrl-btn:hover {
-    color: var(--text-color);
-    border-color: var(--border-hover);
-    background: var(--surface-elevated);
-}
-
-.ctrl-btn.active {
-    background: var(--accent-cyan);
-    border-color: var(--accent-cyan);
-    color: #03121c;
-}
-
-.ctrl-btn.ctrl-accent {
-    background: var(--accent-color);
-    border-color: var(--accent-color);
-    color: #FFFFFF;
-}
-
-.ctrl-btn.ctrl-accent:hover {
-    background: var(--accent-hover);
-    border-color: var(--accent-hover);
-}
-
-.gravity-arena {
-    position: relative;
-    width: 100%;
-    height: min(62vh, 560px);
-    min-height: 380px;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border-hover);
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 50% 0%, rgba(255, 90, 31, 0.16), transparent 55%),
-        radial-gradient(circle at 20% 85%, rgba(56, 189, 248, 0.14), transparent 50%),
-        #07080B;
-    box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.7);
-}
-
-#gravityCanvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-    cursor: crosshair;
-}
-
-.arena-hud {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    right: 16px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    pointer-events: none;
-}
-
-.hud-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 14px;
-    border-radius: 999px;
-    background: rgba(5, 5, 5, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(8px);
-    font-family: var(--font-display);
-    font-size: 11px;
-}
-
-.hud-pill span {
-    color: var(--secondary-text);
-    letter-spacing: 1.4px;
-}
-
-.hud-pill strong {
-    color: var(--text-color);
-    font-size: 12px;
-}
-
-/* =================================
-   9. TAB 5: CATEGORIES (CSS GRID)
+   8. TAB 4: CATEGORIES (CSS GRID)
 ================================= */
 
 .categories-grid {
@@ -1122,7 +942,7 @@ img {
 }
 
 /* =================================
-   10. TAB 6: ABOUT & NEWSLETTER
+   9. TAB 5: ABOUT & NEWSLETTER
 ================================= */
 
 .about-layout {
