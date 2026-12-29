@@ -2,13 +2,14 @@
 
 # Codveda Technology — Web Development Internship
 
-**A structured repository documenting my completed tasks and projects across each internship level.**
+**A structured repository documenting my completed tasks and projects across all three internship levels.**
 
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![React](https://img.shields.io/badge/React%2018-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite%206-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 
 **Developer:** Bishwjeet Das · **Duration:** 27 December 2026 – 27 January 2027
 
@@ -18,13 +19,13 @@
 
 ## Internship Levels
 
-Each level maintains its own dedicated `README.md` with task details, tech stack, and screenshots:
+Each level maintains its own dedicated `README.md` highlighting the contributions, stack, and previews for that level:
 
 | Level | Focus | Selected Tasks | Status | Overview |
 | :--- | :--- | :--- | :---: | :--- |
 | **Level 1 — Basic** | HTML, CSS & Vanilla JS | Portfolio Webpage (Task 2), JS Interactivity (Task 3) | Completed | [`level-1-basic/README.md`](level-1-basic/README.md) |
 | **Level 2 — Intermediate** | Flexbox, Grid & React | INSIGHT. Responsive Blog (Task 1), SkyCast Weather App (Task 3) | Completed | [`level-2-intermediate/README.md`](level-2-intermediate/README.md) |
-| **Level 3 — Advanced** | Full-Stack & Auth | Full-Stack CRUD (Task 1), User Authentication (Task 2) | Pending | `level-3-advanced/` *(will be updated on completion)* |
+| **Level 3 — Advanced** | Full-Stack MERN & Auth | TaskFlow CRUD App (Task 1), JWT User Auth (Task 2) | Completed | [`level-3-advanced/README.md`](level-3-advanced/README.md) |
 
 ---
 
@@ -45,7 +46,8 @@ Codveda-Web-Development-Internship/
 │   ├── react-app/              # Task 3 — SkyCast React weather app
 │   └── README.md               # Level 2 contributions & previews
 ├── level-3-advanced/
-│   └── fullstack-crud-auth/    # Upcoming Level 3 work
+│   ├── fullstack-crud-auth/    # Tasks 1 & 2 — TaskFlow MERN + JWT auth
+│   └── README.md               # Level 3 contributions & overview
 └── README.md                   # Repository navigation hub
 ```
 
@@ -56,6 +58,7 @@ Codveda-Web-Development-Internship/
 - [Task Tracker](documentation/TASK_TRACKER.md)
 - [Level 1 Documentation](documentation/LEVEL_1_BASIC.md)
 - [Level 2 Documentation](documentation/LEVEL_2_INTERMEDIATE.md)
+- [Level 3 Documentation](documentation/LEVEL_3_ADVANCED.md)
 
 ---
 
