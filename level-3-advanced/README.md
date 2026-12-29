@@ -34,6 +34,19 @@
 
 ---
 
+## Screenshots
+
+### Authentication (Sign In / Create Account)
+![TaskFlow Sign In Page](screenshots/auth-page.jpg)
+
+### Task Dashboard
+![TaskFlow Dashboard](screenshots/dashboard.jpg)
+
+### Create New Task Modal
+![TaskFlow Create New Task Modal](screenshots/create-task-modal.png)
+
+---
+
 ## Folder Structure
 
 ```text
@@ -42,6 +55,7 @@ level-3-advanced/
 │   ├── server/             # Express + MongoDB + JWT REST API
 │   ├── client/             # React 18 + Vite 6 frontend dashboard
 │   └── README.md           # Setup guide & full API reference
+├── screenshots/            # Application screenshots
 └── README.md
 ```
 

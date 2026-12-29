@@ -269,8 +269,7 @@ export default function App() {
       </main>
 
       <footer className="app-footer">
-        <p>TaskFlow · Node.js, Express, MongoDB, React &amp; JWT Auth</p>
-        <p>&copy; 2026 Bishwjeet Das · Codveda Web Development Internship (Level 3)</p>
+        <p>&copy; 2026 Bishwjeet Das</p>
       </footer>
 
       <TaskModal

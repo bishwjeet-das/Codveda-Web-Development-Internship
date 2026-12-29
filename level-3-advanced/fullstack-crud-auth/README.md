@@ -14,6 +14,19 @@
 
 ---
 
+## Screenshots
+
+### Authentication (Sign In / Create Account)
+![TaskFlow Sign In Page](../screenshots/auth-page.jpg)
+
+### Task Dashboard
+![TaskFlow Dashboard](../screenshots/dashboard.jpg)
+
+### Create New Task Modal
+![TaskFlow Create New Task Modal](../screenshots/create-task-modal.png)
+
+---
+
 ## Features
 
 ### Task 1 — Full-Stack CRUD REST API & Dashboard
