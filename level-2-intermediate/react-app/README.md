@@ -4,6 +4,10 @@ A component-based weather dashboard built with **React** and **Vite** as **Level
 
 > **Note:** Vite is used as the modern React build tool (replacing the deprecated `create-react-app` scaffolding while keeping the same component, props, and state architecture).
 
+## Preview
+
+![SkyCast React Weather Dashboard](screenshots/skycast-dashboard.jpg)
+
 ## Objectives Covered
 
 - **Modern React Setup** using Vite (`@vitejs/plugin-react`).
@@ -42,6 +46,8 @@ A component-based weather dashboard built with **React** and **Vite** as **Level
 
 ```text
 react-app/
+├── screenshots/
+│   └── skycast-dashboard.jpg
 ├── src/
 │   ├── components/
 │   │   ├── CurrentWeather.jsx
